@@ -487,7 +487,17 @@ async def download_curriculum_pdf(
         parent=styles['BodyText'],
         fontSize=11,
         alignment=TA_JUSTIFY,
-        spaceAfter=12
+        spaceAfter=12,
+        leading=16
+    )
+    
+    bullet_style = ParagraphStyle(
+        'BulletStyle',
+        parent=styles['BodyText'],
+        fontSize=10,
+        leftIndent=20,
+        spaceAfter=8,
+        leading=14
     )
     
     # Title Page
