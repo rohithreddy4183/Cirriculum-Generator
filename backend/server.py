@@ -576,13 +576,17 @@ async def download_curriculum_pdf(
         story.append(Paragraph(f"<b>Quality Score:</b> {review.get('quality_score', 'N/A')}/10", body_style))
         
         story.append(Paragraph("Strengths:", heading2_style))
-        for strength in review.get('strengths', []):
-            story.append(Paragraph(f"✓ {strength}", body_style))
+        strengths = review.get('strengths', [])
+        if isinstance(strengths, list):
+            for strength in strengths:
+                story.append(Paragraph(f"✓ {str(strength)}", body_style))
         
         story.append(Spacer(1, 0.2*inch))
         story.append(Paragraph("Recommendations:", heading2_style))
-        for rec in review.get('recommendations', []):
-            story.append(Paragraph(f"→ {rec}", body_style))
+        recommendations = review.get('recommendations', [])
+        if isinstance(recommendations, list):
+            for rec in recommendations:
+                story.append(Paragraph(f"→ {str(rec)}", body_style))
     
     # Build PDF
     doc.build(story)
