@@ -398,14 +398,24 @@ const Dashboard = ({ user, setUser }) => {
                         </div>
                       </div>
 
-                      <Button
-                        onClick={() => handleDownload(curriculum.id, curriculum.subject, curriculum.grade_level)}
-                        className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white"
-                        data-testid={`download-button-${curriculum.id}`}
-                      >
-                        <Download className="w-4 h-4 mr-2" />
-                        Download PDF
-                      </Button>
+                      <div className="flex gap-2">
+                        <Button
+                          onClick={() => handlePreview(curriculum.id)}
+                          className="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white"
+                          data-testid={`preview-button-${curriculum.id}`}
+                        >
+                          <Eye className="w-4 h-4 mr-2" />
+                          Preview
+                        </Button>
+                        <Button
+                          onClick={() => handleDownload(curriculum.id, curriculum.subject, curriculum.grade_level)}
+                          className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white"
+                          data-testid={`download-button-${curriculum.id}`}
+                        >
+                          <Download className="w-4 h-4 mr-2" />
+                          PDF
+                        </Button>
+                      </div>
                     </CardContent>
                   </Card>
                 ))}
