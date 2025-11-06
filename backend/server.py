@@ -491,8 +491,13 @@ async def download_curriculum_pdf(
     
     # Teaching Methodologies
     story.append(Paragraph("Teaching Methodologies", heading2_style))
-    for method in design.get('teaching_methodologies', []):
-        story.append(Paragraph(f"• {method}", body_style))
+    teaching_methodologies = design.get('teaching_methodologies', [])
+    if isinstance(teaching_methodologies, list):
+        for method in teaching_methodologies:
+            method_text = str(method) if not isinstance(method, str) else method
+            story.append(Paragraph(f"• {method_text}", body_style))
+    else:
+        story.append(Paragraph(f"• {str(teaching_methodologies)}", body_style))
     
     story.append(PageBreak())
     
