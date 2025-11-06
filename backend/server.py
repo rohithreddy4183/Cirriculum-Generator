@@ -505,14 +505,21 @@ async def download_curriculum_pdf(
     story.append(Paragraph("Course Modules", heading1_style))
     
     for idx, module in enumerate(design.get('modules', []), 1):
-        story.append(Paragraph(f"Module {idx}: {module.get('title', 'N/A')}", heading2_style))
-        story.append(Paragraph(f"<b>Duration:</b> {module.get('duration_weeks', 'N/A')}", body_style))
-        story.append(Paragraph(f"<b>Description:</b> {module.get('description', 'N/A')}", body_style))
+        module_title = str(module.get('title', 'N/A'))
+        module_duration = str(module.get('duration_weeks', 'N/A'))
+        module_desc = str(module.get('description', 'N/A'))
+        
+        story.append(Paragraph(f"Module {idx}: {module_title}", heading2_style))
+        story.append(Paragraph(f"<b>Duration:</b> {module_duration}", body_style))
+        story.append(Paragraph(f"<b>Description:</b> {module_desc}", body_style))
         
         if module.get('learning_objectives'):
             story.append(Paragraph("<b>Learning Objectives:</b>", body_style))
-            for obj in module['learning_objectives']:
-                story.append(Paragraph(f"  • {obj}", body_style))
+            objectives = module['learning_objectives']
+            if isinstance(objectives, list):
+                for obj in objectives:
+                    obj_text = str(obj) if not isinstance(obj, str) else obj
+                    story.append(Paragraph(f"  • {obj_text}", body_style))
         
         story.append(Spacer(1, 0.2*inch))
     
