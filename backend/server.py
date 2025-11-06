@@ -556,13 +556,17 @@ async def download_curriculum_pdf(
         story.append(Paragraph("Industry Trends & Modern Tools", heading1_style))
         
         story.append(Paragraph("Current Trends:", heading2_style))
-        for trend in research.get('trends', []):
-            story.append(Paragraph(f"• {trend}", body_style))
+        trends = research.get('trends', [])
+        if isinstance(trends, list):
+            for trend in trends:
+                story.append(Paragraph(f"• {str(trend)}", body_style))
         
         story.append(Spacer(1, 0.2*inch))
         story.append(Paragraph("Recommended Tools:", heading2_style))
-        for tool in research.get('tools', []):
-            story.append(Paragraph(f"• {tool}", body_style))
+        tools = research.get('tools', [])
+        if isinstance(tools, list):
+            for tool in tools:
+                story.append(Paragraph(f"• {str(tool)}", body_style))
     
     # Quality Review
     review = curr_data.get('review', {})
