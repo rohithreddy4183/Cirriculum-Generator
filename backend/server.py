@@ -530,15 +530,23 @@ async def download_curriculum_pdf(
         story.append(Paragraph("Detailed Lesson Plans", heading1_style))
         
         for module in detailed:
-            story.append(Paragraph(module.get('module_title', 'N/A'), heading2_style))
+            module_title = str(module.get('module_title', 'N/A'))
+            story.append(Paragraph(module_title, heading2_style))
             
             for lesson in module.get('lessons', []):
+                lesson_num = str(lesson.get('lesson_number', ''))
+                lesson_title = str(lesson.get('lesson_title', ''))
                 story.append(Paragraph(
-                    f"Lesson {lesson.get('lesson_number', '')}: {lesson.get('lesson_title', '')}",
+                    f"Lesson {lesson_num}: {lesson_title}",
                     body_style
                 ))
-                story.append(Paragraph(f"<b>Topics:</b> {', '.join(lesson.get('topics', []))}", body_style))
-                story.append(Paragraph(f"<b>Estimated Time:</b> {lesson.get('estimated_time', 'N/A')}", body_style))
+                topics = lesson.get('topics', [])
+                if isinstance(topics, list):
+                    topics_text = ', '.join([str(t) for t in topics])
+                else:
+                    topics_text = str(topics)
+                story.append(Paragraph(f"<b>Topics:</b> {topics_text}", body_style))
+                story.append(Paragraph(f"<b>Estimated Time:</b> {str(lesson.get('estimated_time', 'N/A'))}", body_style))
                 story.append(Spacer(1, 0.1*inch))
     
     # Industry Trends
