@@ -20,6 +20,9 @@ const Dashboard = ({ user, setUser }) => {
   const [curricula, setCurricula] = useState([]);
   const [loading, setLoading] = useState(false);
   const [loadingCurricula, setLoadingCurricula] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewData, setPreviewData] = useState(null);
+  const [loadingPreview, setLoadingPreview] = useState(false);
   
   const [formData, setFormData] = useState({
     subject: '',
