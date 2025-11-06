@@ -467,11 +467,15 @@ const Dashboard = ({ user, setUser }) => {
                         <div className="mb-3">
                           <p className="font-medium text-gray-800 mb-1">Strengths:</p>
                           <ul className="space-y-1">
-                            {previewData.strengths.map((strength, idx) => (
-                              <li key={idx} className="text-gray-700 text-sm">
-                                ✓ {typeof strength === 'string' ? strength : JSON.stringify(strength)}
-                              </li>
-                            ))}
+                            {previewData.strengths.map((strength, idx) => {
+                              const strengthText = typeof strength === 'string' ? strength : 
+                                                 (strength?.strength || strength?.description || JSON.stringify(strength));
+                              return (
+                                <li key={idx} className="text-gray-700 text-sm">
+                                  ✓ {strengthText}
+                                </li>
+                              );
+                            })}
                           </ul>
                         </div>
                       )}
@@ -479,11 +483,15 @@ const Dashboard = ({ user, setUser }) => {
                         <div>
                           <p className="font-medium text-gray-800 mb-1">Recommendations:</p>
                           <ul className="space-y-1">
-                            {previewData.recommendations.map((rec, idx) => (
-                              <li key={idx} className="text-gray-700 text-sm">
-                                → {typeof rec === 'string' ? rec : JSON.stringify(rec)}
-                              </li>
-                            ))}
+                            {previewData.recommendations.map((rec, idx) => {
+                              const recText = typeof rec === 'string' ? rec : 
+                                            (rec?.recommendation || rec?.description || JSON.stringify(rec));
+                              return (
+                                <li key={idx} className="text-gray-700 text-sm">
+                                  → {recText}
+                                </li>
+                              );
+                            })}
                           </ul>
                         </div>
                       )}
