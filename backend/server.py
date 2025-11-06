@@ -236,14 +236,21 @@ Based on research insights:
 {json.dumps(research_data, indent=2)}
 
 Create a detailed course structure with:
-1. Course Overview and Description
+1. Course Overview and Description (2-3 paragraphs as a single string)
 2. 6-8 Module titles with descriptions
 3. Learning Objectives (using Bloom's Taxonomy)
-4. Learning Outcomes
-5. Assessment Methods
-6. Teaching Methodologies
+4. Learning Outcomes (5-7 outcomes as simple strings)
+5. Assessment Methods (5-7 methods as simple strings)
+6. Teaching Methodologies (5-7 methodologies as simple strings)
 
-Format as JSON with keys: course_overview, modules (array with title, description, learning_objectives, duration_weeks), learning_outcomes, assessment_methods, teaching_methodologies"""
+Format as JSON with keys: 
+- course_overview (string)
+- modules (array of objects with title (string), description (string), learning_objectives (array of strings), duration_weeks (string))
+- learning_outcomes (array of strings)
+- assessment_methods (array of strings)
+- teaching_methodologies (array of strings)
+
+IMPORTANT: All text fields must be simple strings or arrays of strings, NOT nested dictionaries."""
     
     design_message = UserMessage(text=design_prompt)
     design_response = await chat.send_message(design_message)
