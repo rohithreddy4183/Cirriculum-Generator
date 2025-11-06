@@ -295,14 +295,22 @@ IMPORTANT: All fields must be simple types (strings, numbers, arrays of strings)
 Course: {subject} - {grade_level}
 
 Provide:
-1. Quality assessment score (1-10)
-2. Strengths of the curriculum
-3. Areas for improvement
-4. Recommendations for enhancement
-5. Industry alignment notes
-6. Academic rigor assessment
+1. Quality assessment score (1-10 as a number)
+2. Strengths of the curriculum (5-7 strengths as simple strings)
+3. Areas for improvement (3-5 improvements as simple strings)
+4. Recommendations for enhancement (5-7 recommendations as simple strings)
+5. Industry alignment notes (single paragraph string)
+6. Academic rigor assessment (single paragraph string)
 
-Format as JSON with keys: quality_score, strengths (array), improvements (array), recommendations (array), industry_alignment, academic_rigor"""
+Format as JSON with keys: 
+- quality_score (number)
+- strengths (array of strings)
+- improvements (array of strings)
+- recommendations (array of strings)
+- industry_alignment (string)
+- academic_rigor (string)
+
+IMPORTANT: All items must be simple strings or numbers, NOT dictionaries."""
     
     review_message = UserMessage(text=review_prompt)
     review_response = await chat.send_message(review_message)
