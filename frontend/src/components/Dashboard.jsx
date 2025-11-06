@@ -112,6 +112,22 @@ const Dashboard = ({ user, setUser }) => {
     }
   };
 
+  const handlePreview = async (curriculumId) => {
+    setLoadingPreview(true);
+    try {
+      const response = await axios.get(
+        `${API}/curriculum/${curriculumId}`,
+        { withCredentials: true }
+      );
+      setPreviewData(response.data);
+      setPreviewOpen(true);
+    } catch (error) {
+      toast.error('Failed to load preview');
+    } finally {
+      setLoadingPreview(false);
+    }
+  };
+
   const handleDownload = async (curriculumId, subject, gradeLevel) => {
     try {
       const response = await axios.get(
