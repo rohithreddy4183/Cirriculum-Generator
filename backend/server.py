@@ -205,13 +205,16 @@ Duration: {duration}
 Focus Areas: {', '.join(focus_areas)}
 Additional Context: {additional_notes}
 
-Provide:
-1. Current industry trends and emerging topics
-2. Essential foundational concepts
-3. Practical applications and real-world relevance
-4. Recommended modern tools and technologies
+Provide clean, readable bullet points (NOT as dictionaries or JSON objects):
+1. Current industry trends and emerging topics (5-7 trends as simple text)
+2. Essential foundational concepts (5-7 concepts as simple text)
+3. Practical applications and real-world relevance (5-7 applications as simple text)
+4. Recommended modern tools and technologies (5-7 tools as simple text)
 
-Format as JSON with keys: trends, foundational_concepts, applications, tools"""
+Format as JSON with keys: trends (array of strings), foundational_concepts (array of strings), applications (array of strings), tools (array of strings)
+
+IMPORTANT: Each item must be a simple string, NOT a dictionary. Example:
+{{"trends": ["AI-powered code optimization", "WebAssembly integration"], "tools": ["LLVM 18", "Rust compiler"]}}"""
     
     research_message = UserMessage(text=research_prompt)
     research_response = await chat.send_message(research_message)
