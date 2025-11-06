@@ -423,12 +423,16 @@ const Dashboard = ({ user, setUser }) => {
                     <div>
                       <h3 className="text-xl font-semibold text-gray-900 mb-2">Industry Trends</h3>
                       <ul className="space-y-2">
-                        {previewData.trends.map((trend, idx) => (
-                          <li key={idx} className="flex gap-2 text-gray-700">
-                            <span className="text-green-600">•</span>
-                            <span>{typeof trend === 'string' ? trend : JSON.stringify(trend)}</span>
-                          </li>
-                        ))}
+                        {previewData.trends.map((trend, idx) => {
+                          const trendText = typeof trend === 'string' ? trend : 
+                                          (trend?.trend || trend?.description || trend?.title || JSON.stringify(trend));
+                          return (
+                            <li key={idx} className="flex gap-2 text-gray-700">
+                              <span className="text-green-600">•</span>
+                              <span>{trendText}</span>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   )}
@@ -438,12 +442,16 @@ const Dashboard = ({ user, setUser }) => {
                     <div>
                       <h3 className="text-xl font-semibold text-gray-900 mb-2">Recommended Tools</h3>
                       <ul className="space-y-2">
-                        {previewData.tools.map((tool, idx) => (
-                          <li key={idx} className="flex gap-2 text-gray-700">
-                            <span className="text-purple-600">•</span>
-                            <span>{typeof tool === 'string' ? tool : JSON.stringify(tool)}</span>
-                          </li>
-                        ))}
+                        {previewData.tools.map((tool, idx) => {
+                          const toolText = typeof tool === 'string' ? tool : 
+                                         (tool?.tool || tool?.name || tool?.description || JSON.stringify(tool));
+                          return (
+                            <li key={idx} className="flex gap-2 text-gray-700">
+                              <span className="text-purple-600">•</span>
+                              <span>{toolText}</span>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   )}
