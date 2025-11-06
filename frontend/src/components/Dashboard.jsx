@@ -366,12 +366,16 @@ const Dashboard = ({ user, setUser }) => {
                     <div>
                       <h3 className="text-xl font-semibold text-gray-900 mb-2">Learning Outcomes</h3>
                       <ul className="space-y-2">
-                        {previewData.learning_outcomes.map((outcome, idx) => (
-                          <li key={idx} className="flex gap-2 text-gray-700">
-                            <span className="text-blue-600">•</span>
-                            <span>{typeof outcome === 'string' ? outcome : JSON.stringify(outcome)}</span>
-                          </li>
-                        ))}
+                        {previewData.learning_outcomes.map((outcome, idx) => {
+                          const outcomeText = typeof outcome === 'string' ? outcome : 
+                                            (outcome?.description || outcome?.title || JSON.stringify(outcome));
+                          return (
+                            <li key={idx} className="flex gap-2 text-gray-700">
+                              <span className="text-blue-600">•</span>
+                              <span>{outcomeText}</span>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   )}
