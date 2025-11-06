@@ -469,8 +469,13 @@ async def download_curriculum_pdf(
     
     # Learning Outcomes
     story.append(Paragraph("Learning Outcomes", heading2_style))
-    for outcome in design.get('learning_outcomes', []):
-        story.append(Paragraph(f"• {outcome}", body_style))
+    learning_outcomes = design.get('learning_outcomes', [])
+    if isinstance(learning_outcomes, list):
+        for outcome in learning_outcomes:
+            outcome_text = str(outcome) if not isinstance(outcome, str) else outcome
+            story.append(Paragraph(f"• {outcome_text}", body_style))
+    else:
+        story.append(Paragraph(f"• {str(learning_outcomes)}", body_style))
     story.append(Spacer(1, 0.2*inch))
     
     # Assessment Methods
