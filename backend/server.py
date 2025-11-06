@@ -12,13 +12,14 @@ import uuid
 from datetime import datetime, timezone, timedelta
 import httpx
 import jwt
-from reportlab.lib.pagesizes import letter
+from reportlab.lib.pagesizes import letter, A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import inch
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, Table, TableStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, Table, TableStyle, KeepTogether, Frame, PageTemplate
 from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_JUSTIFY
 from reportlab.lib import colors
 from io import BytesIO
+from reportlab.pdfgen import canvas
 from emergentintegrations.llm.chat import LlmChat, UserMessage
 import json
 
