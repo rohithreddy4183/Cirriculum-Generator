@@ -461,7 +461,10 @@ async def download_curriculum_pdf(
     design = curr_data.get('design', {})
     
     story.append(Paragraph("Course Overview", heading1_style))
-    story.append(Paragraph(design.get('course_overview', 'N/A'), body_style))
+    course_overview = design.get('course_overview', 'N/A')
+    if isinstance(course_overview, dict):
+        course_overview = str(course_overview)
+    story.append(Paragraph(course_overview, body_style))
     story.append(Spacer(1, 0.2*inch))
     
     # Learning Outcomes
