@@ -335,6 +335,165 @@ const Dashboard = ({ user, setUser }) => {
           </div>
         )}
 
+        {/* Preview Dialog */}
+        <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
+          <DialogContent className="max-w-5xl max-h-[90vh]">
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold text-gray-900">
+                {previewData?.subject} - Curriculum Preview
+              </DialogTitle>
+              <DialogDescription>
+                {previewData?.grade_level} | {previewData?.duration}
+              </DialogDescription>
+            </DialogHeader>
+            
+            {loadingPreview ? (
+              <div className="text-center py-12">
+                <Loader2 className="w-12 h-12 animate-spin mx-auto text-blue-600" />
+                <p className="mt-4 text-gray-600">Loading preview...</p>
+              </div>
+            ) : previewData && (
+              <ScrollArea className="h-[70vh] pr-4">
+                <div className="space-y-6">
+                  {/* Course Overview */}
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-2">Course Overview</h3>
+                    <p className="text-gray-700 leading-relaxed">{previewData.course_overview}</p>
+                  </div>
+
+                  {/* Learning Outcomes */}
+                  {previewData.learning_outcomes?.length > 0 && (
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900 mb-2">Learning Outcomes</h3>
+                      <ul className="space-y-2">
+                        {previewData.learning_outcomes.map((outcome, idx) => (
+                          <li key={idx} className="flex gap-2 text-gray-700">
+                            <span className="text-blue-600">•</span>
+                            <span>{typeof outcome === 'string' ? outcome : JSON.stringify(outcome)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Modules */}
+                  {previewData.modules?.length > 0 && (
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900 mb-3">Course Modules</h3>
+                      <div className="space-y-4">
+                        {previewData.modules.map((module, idx) => (
+                          <div key={idx} className="border-l-4 border-blue-500 pl-4 py-2">
+                            <h4 className="text-lg font-semibold text-gray-800">
+                              Module {idx + 1}: {module.title}
+                            </h4>
+                            <p className="text-sm text-gray-600 mb-1">Duration: {module.duration_weeks}</p>
+                            <p className="text-gray-700 mb-2">{module.description}</p>
+                            {module.learning_objectives?.length > 0 && (
+                              <div className="mt-2">
+                                <p className="text-sm font-medium text-gray-700">Learning Objectives:</p>
+                                <ul className="ml-4 mt-1 space-y-1">
+                                  {module.learning_objectives.map((obj, objIdx) => (
+                                    <li key={objIdx} className="text-sm text-gray-600">
+                                      • {typeof obj === 'string' ? obj : JSON.stringify(obj)}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Industry Trends */}
+                  {previewData.trends?.length > 0 && (
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900 mb-2">Industry Trends</h3>
+                      <ul className="space-y-2">
+                        {previewData.trends.map((trend, idx) => (
+                          <li key={idx} className="flex gap-2 text-gray-700">
+                            <span className="text-green-600">•</span>
+                            <span>{typeof trend === 'string' ? trend : JSON.stringify(trend)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Recommended Tools */}
+                  {previewData.tools?.length > 0 && (
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900 mb-2">Recommended Tools</h3>
+                      <ul className="space-y-2">
+                        {previewData.tools.map((tool, idx) => (
+                          <li key={idx} className="flex gap-2 text-gray-700">
+                            <span className="text-purple-600">•</span>
+                            <span>{typeof tool === 'string' ? tool : JSON.stringify(tool)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Quality Review */}
+                  {previewData.quality_score && (
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900 mb-2">Quality Assessment</h3>
+                      <p className="text-gray-700 mb-3">
+                        <span className="font-semibold">Score:</span> {previewData.quality_score}/10
+                      </p>
+                      {previewData.strengths?.length > 0 && (
+                        <div className="mb-3">
+                          <p className="font-medium text-gray-800 mb-1">Strengths:</p>
+                          <ul className="space-y-1">
+                            {previewData.strengths.map((strength, idx) => (
+                              <li key={idx} className="text-gray-700 text-sm">
+                                ✓ {typeof strength === 'string' ? strength : JSON.stringify(strength)}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {previewData.recommendations?.length > 0 && (
+                        <div>
+                          <p className="font-medium text-gray-800 mb-1">Recommendations:</p>
+                          <ul className="space-y-1">
+                            {previewData.recommendations.map((rec, idx) => (
+                              <li key={idx} className="text-gray-700 text-sm">
+                                → {typeof rec === 'string' ? rec : JSON.stringify(rec)}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+                
+                <div className="mt-6 pt-4 border-t flex justify-end gap-3">
+                  <Button
+                    onClick={() => setPreviewOpen(false)}
+                    variant="outline"
+                  >
+                    Close
+                  </Button>
+                  <Button
+                    onClick={() => {
+                      handleDownload(previewData.id, previewData.subject, previewData.grade_level);
+                      setPreviewOpen(false);
+                    }}
+                    className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white"
+                  >
+                    <Download className="w-4 h-4 mr-2" />
+                    Download PDF
+                  </Button>
+                </div>
+              </ScrollArea>
+            )}
+          </DialogContent>
+        </Dialog>
+
         {/* History View */}
         {view === 'history' && (
           <div className="fade-in">
