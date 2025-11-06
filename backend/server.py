@@ -388,7 +388,7 @@ async def get_curriculum(
     curriculum_id: str,
     current_user: User = Depends(get_current_user)
 ):
-    """Get specific curriculum"""
+    """Get specific curriculum with formatted preview"""
     curriculum = await db.curricula.find_one(
         {"id": curriculum_id, "user_id": current_user.id},
         {"_id": 0}
@@ -397,7 +397,34 @@ async def get_curriculum(
     if not curriculum:
         raise HTTPException(status_code=404, detail="Curriculum not found")
     
-    return curriculum
+    # Format the curriculum data for preview
+    curr_data = curriculum['curriculum_data']
+    design = curr_data.get('design', {})
+    research = curr_data.get('research', {})
+    detailed = curr_data.get('detailed_content', {})
+    review = curr_data.get('review', {})
+    
+    formatted_preview = {
+        "id": curriculum['id'],
+        "subject": curriculum['subject'],
+        "grade_level": curriculum['grade_level'],
+        "duration": curriculum['duration'],
+        "focus_areas": curriculum['focus_areas'],
+        "created_at": curriculum['created_at'],
+        "course_overview": design.get('course_overview', 'N/A'),
+        "modules": design.get('modules', []),
+        "learning_outcomes": design.get('learning_outcomes', []),
+        "assessment_methods": design.get('assessment_methods', []),
+        "teaching_methodologies": design.get('teaching_methodologies', []),
+        "detailed_modules": detailed.get('detailed_modules', []),
+        "trends": research.get('trends', []),
+        "tools": research.get('tools', []),
+        "quality_score": review.get('quality_score', 0),
+        "strengths": review.get('strengths', []),
+        "recommendations": review.get('recommendations', [])
+    }
+    
+    return formatted_preview
 
 @api_router.get("/curriculum/{curriculum_id}/download")
 async def download_curriculum_pdf(
