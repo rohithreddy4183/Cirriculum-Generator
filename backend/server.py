@@ -273,7 +273,12 @@ For each module in the course, provide:
 Modules to detail:
 {json.dumps(design_data.get('modules', []), indent=2)}
 
-Format as JSON with key: detailed_modules (array with module_title, lessons array containing lesson_number, lesson_title, topics, activities, resources, estimated_time)"""
+Format as JSON with key: detailed_modules (array of objects)
+Each object has:
+- module_title (string)
+- lessons (array of objects with lesson_number (number), lesson_title (string), topics (array of strings), activities (array of strings), resources (array of strings), estimated_time (string))
+
+IMPORTANT: All fields must be simple types (strings, numbers, arrays of strings), NOT nested dictionaries."""
     
     synthesis_message = UserMessage(text=synthesis_prompt)
     synthesis_response = await chat.send_message(synthesis_message)
