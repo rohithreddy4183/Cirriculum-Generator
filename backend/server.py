@@ -500,26 +500,44 @@ async def download_curriculum_pdf(
         leading=14
     )
     
-    # Title Page
+    # Title Page with border
+    title_data = [[Paragraph(f"<b>{curriculum['subject']}</b>", title_style)]]
+    title_table = Table(title_data, colWidths=[6.5*inch])
+    title_table.setStyle(TableStyle([
+        ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+        ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+        ('TOPPADDING', (0, 0), (-1, -1), 30),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 30),
+        ('BOX', (0, 0), (-1, -1), 2, colors.HexColor('#1e40af')),
+        ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#eff6ff'))
+    ]))
+    
     story.append(Spacer(1, 1*inch))
-    story.append(Paragraph(f"<b>{curriculum['subject']}</b>", title_style))
-    story.append(Paragraph(f"Curriculum Design Document", styles['Heading2']))
+    story.append(title_table)
+    story.append(Spacer(1, 0.3*inch))
+    story.append(Paragraph(f"<b>Curriculum Design Document</b>", styles['Heading2']))
     story.append(Spacer(1, 0.3*inch))
     
-    # Metadata table
+    # Metadata table with borders
     metadata_data = [
         ['Grade Level:', curriculum['grade_level']],
         ['Duration:', curriculum['duration']],
         ['Focus Areas:', ', '.join(curriculum['focus_areas'])],
         ['Generated:', datetime.fromisoformat(curriculum['created_at']).strftime('%B %d, %Y')]
     ]
-    metadata_table = Table(metadata_data, colWidths=[2*inch, 4*inch])
+    metadata_table = Table(metadata_data, colWidths=[2*inch, 4.5*inch])
     metadata_table.setStyle(TableStyle([
         ('TEXTCOLOR', (0, 0), (0, -1), colors.HexColor('#1e40af')),
         ('FONTNAME', (0, 0), (0, -1), 'Helvetica-Bold'),
         ('FONTNAME', (1, 0), (1, -1), 'Helvetica'),
         ('FONTSIZE', (0, 0), (-1, -1), 11),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
+        ('TOPPADDING', (0, 0), (-1, -1), 12),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 12),
+        ('LEFTPADDING', (0, 0), (-1, -1), 12),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 12),
+        ('GRID', (0, 0), (-1, -1), 1, colors.HexColor('#cbd5e1')),
+        ('BACKGROUND', (0, 0), (0, -1), colors.HexColor('#f1f5f9')),
+        ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
     ]))
     story.append(metadata_table)
     story.append(PageBreak())
