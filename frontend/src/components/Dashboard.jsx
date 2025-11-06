@@ -388,19 +388,27 @@ const Dashboard = ({ user, setUser }) => {
                         {previewData.modules.map((module, idx) => (
                           <div key={idx} className="border-l-4 border-blue-500 pl-4 py-2">
                             <h4 className="text-lg font-semibold text-gray-800">
-                              Module {idx + 1}: {module.title}
+                              Module {idx + 1}: {typeof module.title === 'string' ? module.title : (module.title?.title || 'Module')}
                             </h4>
-                            <p className="text-sm text-gray-600 mb-1">Duration: {module.duration_weeks}</p>
-                            <p className="text-gray-700 mb-2">{module.description}</p>
+                            <p className="text-sm text-gray-600 mb-1">
+                              Duration: {typeof module.duration_weeks === 'string' ? module.duration_weeks : (module.duration_weeks?.duration || 'N/A')}
+                            </p>
+                            <p className="text-gray-700 mb-2">
+                              {typeof module.description === 'string' ? module.description : (module.description?.description || 'No description')}
+                            </p>
                             {module.learning_objectives?.length > 0 && (
                               <div className="mt-2">
                                 <p className="text-sm font-medium text-gray-700">Learning Objectives:</p>
                                 <ul className="ml-4 mt-1 space-y-1">
-                                  {module.learning_objectives.map((obj, objIdx) => (
-                                    <li key={objIdx} className="text-sm text-gray-600">
-                                      • {typeof obj === 'string' ? obj : JSON.stringify(obj)}
-                                    </li>
-                                  ))}
+                                  {module.learning_objectives.map((obj, objIdx) => {
+                                    const objText = typeof obj === 'string' ? obj : 
+                                                  (obj?.objective || obj?.description || obj?.title || JSON.stringify(obj));
+                                    return (
+                                      <li key={objIdx} className="text-sm text-gray-600">
+                                        • {objText}
+                                      </li>
+                                    );
+                                  })}
                                 </ul>
                               </div>
                             )}
