@@ -480,8 +480,13 @@ async def download_curriculum_pdf(
     
     # Assessment Methods
     story.append(Paragraph("Assessment Methods", heading2_style))
-    for method in design.get('assessment_methods', []):
-        story.append(Paragraph(f"• {method}", body_style))
+    assessment_methods = design.get('assessment_methods', [])
+    if isinstance(assessment_methods, list):
+        for method in assessment_methods:
+            method_text = str(method) if not isinstance(method, str) else method
+            story.append(Paragraph(f"• {method_text}", body_style))
+    else:
+        story.append(Paragraph(f"• {str(assessment_methods)}", body_style))
     story.append(Spacer(1, 0.2*inch))
     
     # Teaching Methodologies
