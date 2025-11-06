@@ -6,7 +6,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
-import { BookOpen, LogOut, Download, Loader2, Plus, FileText, Clock, Award } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { BookOpen, LogOut, Download, Loader2, Plus, FileText, Clock, Award, Eye, X } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'sonner';
 
